@@ -8,8 +8,9 @@ References
 """
 
 import re
-from sphinx.ext.autosummary import Autosummary, get_documenter
+
 from docutils.parsers.rst import directives
+from sphinx.ext.autosummary import Autosummary, get_documenter
 from sphinx.util.inspect import safe_getattr
 
 

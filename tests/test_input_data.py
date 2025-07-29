@@ -163,19 +163,39 @@ def test_input_multiple_graph_and_gjgf(my_outdir):
         gjgf_graph_two_nodes_and_multiedge,
         shared.TESTDATA_GJGF['undirected attributed'],
         shared.TESTDATA_GJGF['directed attributed'],
-        shared.TESTDATA_GRAPH_TOOL['undirected attributed'],
-        shared.TESTDATA_GRAPH_TOOL['directed attributed'],
-        shared.TESTDATA_IGRAPH['undirected attributed'],
-        shared.TESTDATA_IGRAPH['directed attributed'],
-        shared.TESTDATA_NETWORKIT['undirected'],
-        shared.TESTDATA_NETWORKIT['directed'],
-        shared.TESTDATA_NETWORKX['undirected attributed'],
-        shared.TESTDATA_NETWORKX['directed attributed'],
-        shared.TESTDATA_PYNTACLE['undirected attributed'],
-        shared.TESTDATA_PYNTACLE['directed attributed'],
-        shared.TESTDATA_SNAP['undirected'],
-        shared.TESTDATA_SNAP['directed'],
     ]
+    
+    # Add available graph library data
+    if shared.TESTDATA_GRAPH_TOOL is not None:
+        data.extend([
+            shared.TESTDATA_GRAPH_TOOL['undirected attributed'],
+            shared.TESTDATA_GRAPH_TOOL['directed attributed'],
+        ])
+    if shared.TESTDATA_IGRAPH is not None:
+        data.extend([
+            shared.TESTDATA_IGRAPH['undirected attributed'],
+            shared.TESTDATA_IGRAPH['directed attributed'],
+        ])
+    if shared.TESTDATA_NETWORKIT is not None:
+        data.extend([
+            shared.TESTDATA_NETWORKIT['undirected'],
+            shared.TESTDATA_NETWORKIT['directed'],
+        ])
+    if shared.TESTDATA_NETWORKX is not None:
+        data.extend([
+            shared.TESTDATA_NETWORKX['undirected attributed'],
+            shared.TESTDATA_NETWORKX['directed attributed'],
+        ])
+    if shared.TESTDATA_PYNTACLE is not None:
+        data.extend([
+            shared.TESTDATA_PYNTACLE['undirected attributed'],
+            shared.TESTDATA_PYNTACLE['directed attributed'],
+        ])
+    if shared.TESTDATA_SNAP is not None:
+        data.extend([
+            shared.TESTDATA_SNAP['undirected'],
+            shared.TESTDATA_SNAP['directed'],
+        ])
     fig = gv.d3(data)
     filepath = os.path.join(my_outdir, 'multiple_graph_and_gjgf_d3')
     shared.export_all_available_formats(fig, filepath)

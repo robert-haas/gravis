@@ -38,6 +38,7 @@ def test_plotting_fig(my_outdir):
 
 
 @pytest.mark.only_with_graph_libraries
+@pytest.mark.only_with_selenium
 def test_plotting_fig_and_exporting_static_image(my_outdir):
     data = shared.TESTDATA_NETWORKX['undirected']
 
