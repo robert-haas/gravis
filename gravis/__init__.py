@@ -13,7 +13,7 @@ __all__ = [
     'three',
 ]
 
-__version__ = '0.1.0'
+__version__ = '0.1.1'
 
 from ._internal.conversion import convert
 from ._internal.plotting import d3, three, vis

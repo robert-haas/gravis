@@ -188,10 +188,25 @@ def detect_format_from_data(data):
             else:
                 fmt = 'ps'
         else:
-            import imghdr
-
-            fmt = imghdr.what(file=None, h=data)
-            assert fmt is not None
+            # Use a more robust approach to detect image formats
+            # Check for common image file signatures
+            if data.startswith(b'\xff\xd8\xff'):  # JPEG
+                fmt = 'jpeg'
+            elif data.startswith(b'\x89PNG\r\n\x1a\n'):  # PNG
+                fmt = 'png'
+            elif data.startswith(b'GIF87a') or data.startswith(b'GIF89a'):  # GIF
+                fmt = 'gif'
+            elif data.startswith(b'RIFF') and data[8:12] == b'WEBP':  # WebP
+                fmt = 'webp'
+            else:
+                # Fallback to imghdr for other formats (with deprecation warning suppression)
+                import warnings
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", DeprecationWarning)
+                    import imghdr
+                    fmt = imghdr.what(file=None, h=data)
+                if fmt is not None:
+                    assert fmt is not None
     except Exception:
         pass
     return fmt

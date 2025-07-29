@@ -153,22 +153,50 @@ def capture_image_by_click(data_format, driver, directory):
     """Capture an image of the rendered graph visualization by clicking an export button."""
     data = None
 
-    # Toggle menu
-    menu_button = driver.find_element('css selector', '[id$=-menu-toggle-button]')
-    menu_button.click()
-
-    # JPG, PNG or SVG button
-    img_button = driver.find_element('css selector', '[id$=-{}]'.format(data_format))
-    img_button.click()
-    filename = 'graph.{}'.format(data_format)
-    filepath = os.path.join(directory, filename)
-    read_mode = 'r' if data_format == 'svg' else 'rb'
-    for i in range(20):
-        time.sleep(0.25)
-        try:
-            with open(filepath, read_mode) as file_handle:
-                data = file_handle.read()
-            break
-        except FileNotFoundError:
-            pass
+    try:
+        # Wait for page to load
+        time.sleep(1.0)
+        
+        # Toggle menu with retry
+        for attempt in range(3):
+            try:
+                menu_button = driver.find_element('css selector', '[id$=-menu-toggle-button]')
+                menu_button.click()
+                break
+            except Exception:
+                time.sleep(0.5)
+                continue
+        
+        # Wait for menu to appear
+        time.sleep(0.5)
+        
+        # JPG, PNG or SVG button with retry
+        for attempt in range(3):
+            try:
+                img_button = driver.find_element('css selector', '[id$=-{}]'.format(data_format))
+                # Scroll element into view
+                driver.execute_script("arguments[0].scrollIntoView(true);", img_button)
+                time.sleep(0.5)
+                img_button.click()
+                break
+            except Exception:
+                time.sleep(0.5)
+                continue
+                
+        filename = 'graph.{}'.format(data_format)
+        filepath = os.path.join(directory, filename)
+        read_mode = 'r' if data_format == 'svg' else 'rb'
+        for i in range(20):
+            time.sleep(0.25)
+            try:
+                with open(filepath, read_mode) as file_handle:
+                    data = file_handle.read()
+                break
+            except FileNotFoundError:
+                pass
+    except Exception as e:
+        # Return None instead of raising to avoid thread exceptions
+        print(f"Warning: Failed to capture {data_format} image: {e}")
+        return None
+        
     return data

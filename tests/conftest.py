@@ -2,7 +2,6 @@ import os
 
 import pytest
 
-
 # conftest.py is automatically detected by pytest
 
 # 1) Define a command line argument for outdir that is made available to tests via a fixture

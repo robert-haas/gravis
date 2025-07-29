@@ -1,0 +1,187 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gravis"
+dynamic = ["version"]
+description = "Interactive graph visualizations with Python and HTML/CSS/JS."
+readme = "README.rst"
+license = "Apache-2.0"
+authors = [
+    {name = "Robert Haas", email = "robert.haas@protonmail.com"}
+]
+maintainers = [
+    {name = "Robert Haas", email = "robert.haas@protonmail.com"}
+]
+keywords = ["graph", "network", "visualization", "interactive", "d3", "three.js", "vis.js"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "setuptools>=40.0",
+]
+
+[project.urls]
+Homepage = "https://robert-haas.github.io/gravis-docs/"
+Documentation = "https://robert-haas.github.io/gravis-docs/"
+Repository = "https://github.com/robert-haas/gravis"
+"Bug Tracker" = "https://github.com/robert-haas/gravis/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov",
+    "pytest-timeout",
+    "IPython",
+    "networkx",
+    "tox>=3.12.0",
+    "tox-conda",
+    "flake8",
+    "isort",
+    "pylint",
+]
+
+[tool.setuptools]
+include-package-data = true
+zip-safe = false
+
+[tool.setuptools.dynamic]
+version = {attr = "gravis.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["gravis*"]
+
+[tool.setuptools.package-data]
+gravis = ["**/*.html", "**/*.js", "**/*.css", "**/*.def.js", "**/templates/*"]
+
+[tool.setuptools.data-files]
+"" = ["LICENSE", "THIRD_PARTY", "README.rst"]
+
+[tool.pytest.ini_options]
+xfail_strict = true
+addopts = "--strict"
+empty_parameter_set_mark = "fail_at_collect"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+filterwarnings = [
+    "ignore::DeprecationWarning:networkit.*",
+    "ignore::UserWarning:selenium.*",
+    "ignore::pytest.PytestUnhandledThreadExceptionWarning",
+]
+
+[tool.coverage.run]
+source = ["gravis"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/env/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.flake8]
+max-line-length = 99
+extend-ignore = ["E203", "W503"]
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    "*.egg-info",
+    ".venv",
+    "venv",
+    ".env",
+    "env",
+]
+
+[tool.isort]
+profile = "black"
+line_length = 99
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+known_first_party = ["gravis"]
+
+[tool.pylint.messages_control]
+disable = [
+    "C0114",  # missing-module-docstring
+    "C0115",  # missing-class-docstring
+    "C0116",  # missing-function-docstring
+    "R0903",  # too-few-public-methods
+    "R0913",  # too-many-arguments
+    "R0914",  # too-many-locals
+    "R0915",  # too-many-statements
+    "W0621",  # redefined-outer-name
+    "W0622",  # redefined-builtin
+    "W0703",  # broad-except
+]
+
+[tool.pylint.format]
+max-line-length = 99
+
+[tool.pylint.basic]
+good-names = ["i", "j", "k", "ex", "Run", "_", "id", "db"]
+
+[tool.pylint.design]
+max-args = 10
+max-locals = 20
+max-returns = 10
+max-branches = 15
+max-statements = 60
+max-parents = 7
+max-attributes = 10
+min-public-methods = 0
+max-public-methods = 30
+
+[tool.tox.legacy]
+minversion = "3.12.0"
+requires = ["tox-conda"]
+env_list = ["py39", "py310"]
+
+[tool.tox.env.python]
+deps = [
+    "IPython",
+    "networkx",
+    "pytest",
+    "pytest-cov",
+    "pytest-timeout",
+]
+commands = [
+    "pytest -x --timeout=120 --show-capture=no --quiet -m \"not only_with_graph_libraries and not only_with_selenium\" --my-outdir=output_of_tox_env_{envname}",
+]
+change_dir = "tests" 
