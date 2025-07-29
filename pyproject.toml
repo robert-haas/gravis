@@ -24,10 +24,6 @@ classifiers = [
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.5",
-    "Programming Language :: Python :: 3.6",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -37,7 +33,7 @@ classifiers = [
     "Topic :: Scientific/Engineering",
     "Topic :: Scientific/Engineering :: Visualization",
 ]
-requires-python = ">=3.5"
+requires-python = ">=3.9"
 dependencies = [
     "setuptools>=40.0",
 ]
@@ -175,7 +171,7 @@ max-public-methods = 30
 [tool.tox.legacy]
 minversion = "3.12.0"
 requires = ["tox-conda"]
-env_list = ["py35", "py36", "py37", "py38", "py39", "py310"]
+env_list = ["py39", "py310"]
 
 [tool.tox.env.python]
 deps = [
